@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kizzo Learn | De veilige AI-leerhulp voor kinderen van 4 tot 12</title>
+<meta name="description" content="Kizzo is de veilige plek waar je nieuwsgierige kind alles kan ontdekken, op eigen tempo en eigen interesse. Kizzo geeft antwoord en stelt een vervolgvraag die de nieuwsgierigheid verder voedt. Spraakgestuurd, 4 tot 12 jaar. Jij volgt mee en stuurt bij. Lanceert binnenkort.">
+<meta property="og:title" content="Kizzo Learn | Voor het kind dat alles wil weten">
+<meta property="og:description" content="De veilige plek waar je nieuwsgierige kind alles kan ontdekken, op eigen tempo en eigen interesse. Kizzo voedt elke 'waarom?' met een nieuwe vraag terug. Jij volgt mee en stuurt bij. Lanceert binnenkort.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:image" content="og-image.png">
+<meta property="og:image:alt" content="Kizzo Learn: de veilige AI-leerhulp voor kinderen van 4 tot 12">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Kizzo Learn",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "iOS, Android",
+  "description": "Veilige AI-leerhulp voor kinderen van 4 tot 12 jaar. Spraakgestuurd, tweetalig (Nederlands en Engels), met volledig ouderinzicht. Lanceert binnenkort."
+}
+</script>
+<style>
+  /* Self-hosted fonts: no third-party requests, so "geen tracking" is literally true */
+  @font-face { font-family: "Baloo 2"; font-style: normal; font-weight: 700; font-display: swap; src: url("fonts/Baloo2-700.woff2") format("woff2"); }
+  @font-face { font-family: "Baloo 2"; font-style: normal; font-weight: 800; font-display: swap; src: url("fonts/Baloo2-800.woff2") format("woff2"); }
+  @font-face { font-family: "Nunito"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/Nunito-400.woff2") format("woff2"); }
+  @font-face { font-family: "Nunito"; font-style: italic; font-weight: 400; font-display: swap; src: url("fonts/Nunito-400i.woff2") format("woff2"); }
+  @font-face { font-family: "Nunito"; font-style: normal; font-weight: 600; font-display: swap; src: url("fonts/Nunito-600.woff2") format("woff2"); }
+  @font-face { font-family: "Nunito"; font-style: normal; font-weight: 700; font-display: swap; src: url("fonts/Nunito-700.woff2") format("woff2"); }
+  @font-face { font-family: "Nunito"; font-style: normal; font-weight: 800; font-display: swap; src: url("fonts/Nunito-800.woff2") format("woff2"); }
+
+  :root {
+    --bg: #FFFBF4;
+    --bg-soft: #FFF3E2;
+    --surface: #FFFFFF;
+    --ink: #2B2440;
+    --ink-soft: #5A5470;
+    --purple: #6C4FE0;
+    --purple-dark: #5439C9;
+    --purple-soft: #EFEAFE;
+    --orange: #F59B38;
+    --orange-soft: #FFE9CF;
+    --teal: #2BB3A3;
+    --teal-soft: #DDF5F2;
+    --night: #221C3A;
+    --night-soft: #322A52;
+    --night-ink: #EDEAFA;
+    --radius-lg: 28px;
+    --radius-md: 18px;
+    --radius-sm: 12px;
+    --shadow-card: 0 6px 24px rgba(43, 36, 64, 0.08);
+    --shadow-pop: 0 12px 40px rgba(43, 36, 64, 0.14);
+    --font-head: "Baloo 2", system-ui, sans-serif;
+    --font-body: "Nunito", system-ui, sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+
+  body {
+    font-family: var(--font-body);
+    font-size: 17px;
+    line-height: 1.65;
+    color: var(--ink);
+    background: var(--bg);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.15; font-weight: 700; }
+  h1 { font-size: clamp(2.1rem, 5.5vw, 3.4rem); letter-spacing: -0.01em; }
+  h2 { font-size: clamp(1.7rem, 4vw, 2.4rem); }
+  h3 { font-size: 1.25rem; }
+  p { max-width: 65ch; }
+
+  a { color: var(--purple); }
+  a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible {
+    outline: 3px solid var(--purple);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  /* FAQ cards clip overflow, so keep the summary ring inside the card edge */
+  .faq-item summary:focus-visible { outline-offset: -3px; }
+
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+  }
+
+  .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+  .skip-link {
+    position: absolute; left: -999px; top: 8px;
+    background: var(--purple); color: #fff; padding: 10px 18px;
+    border-radius: 8px; z-index: 200; text-decoration: none;
+  }
+  .skip-link:focus { left: 8px; }
+
+  /* ── Nav ─────────────────────────────────────────── */
+  .nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(255, 251, 244, 0.92);
+    backdrop-filter: blur(10px);
+    transition: box-shadow 0.25s ease;
+  }
+  .nav.scrolled { box-shadow: 0 2px 16px rgba(43, 36, 64, 0.08); }
+  .nav-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 24px; max-width: 1120px; margin: 0 auto;
+  }
+  .nav-logo {
+    display: flex; align-items: center; gap: 10px;
+    font-family: var(--font-head); font-weight: 800; font-size: 1.35rem;
+    color: var(--ink); text-decoration: none;
+  }
+  .nav-links { display: none; gap: 28px; align-items: center; list-style: none; }
+  .nav-links a {
+    color: var(--ink-soft); text-decoration: none; font-weight: 700; font-size: 0.95rem;
+    padding: 6px 2px;
+  }
+  .nav-links a:hover { color: var(--purple); }
+  @media (min-width: 820px) { .nav-links { display: flex; } }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    font-family: var(--font-head); font-weight: 700; font-size: 1.02rem;
+    padding: 13px 26px; border-radius: 999px; text-decoration: none;
+    border: none; cursor: pointer; min-height: 48px;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    touch-action: manipulation;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn-primary {
+    background: var(--purple); color: #fff;
+    box-shadow: 0 6px 18px rgba(108, 79, 224, 0.35);
+  }
+  .btn-primary:hover { background: var(--purple-dark); box-shadow: 0 8px 24px rgba(108, 79, 224, 0.45); }
+  .btn-ghost {
+    background: transparent; color: var(--ink);
+    border: 2px solid rgba(43, 36, 64, 0.55);
+  }
+  .btn-ghost:hover { border-color: var(--purple); color: var(--purple); }
+  .btn-light { background: #fff; color: var(--purple); box-shadow: 0 6px 18px rgba(0,0,0,0.12); }
+  .btn-light:hover { background: var(--purple-soft); }
+  .btn-sm { padding: 10px 20px; font-size: 0.95rem; min-height: 44px; }
+
+  /* ── Hero ─────────────────────────────────────────── */
+  .hero { padding: 56px 0 28px; overflow: hidden; }
+  .hero-grid {
+    display: grid; gap: 48px; align-items: center;
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 920px) { .hero-grid { grid-template-columns: 1.05fr 0.95fr; } }
+
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--teal-soft); color: #18796E;
+    font-weight: 800; font-size: 0.85rem; letter-spacing: 0.02em;
+    padding: 8px 16px; border-radius: 999px; margin-bottom: 20px;
+  }
+  .hero h1 { margin-bottom: 18px; }
+  .hero h1 .accent { color: var(--purple); }
+  .hero-sub { font-size: 1.15rem; color: var(--ink-soft); margin-bottom: 30px; }
+  .hero-ctas { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 22px; }
+  .hero-note { display: flex; align-items: center; gap: 8px; color: var(--ink-soft); font-size: 0.92rem; font-weight: 600; }
+  .hero-note svg { flex-shrink: 0; }
+
+  /* Phone mockup */
+  .phone-wrap { position: relative; display: flex; justify-content: center; padding: 40px 0; }
+  .phone {
+    width: min(340px, 88vw); background: var(--surface);
+    border-radius: 44px; padding: 16px;
+    box-shadow: var(--shadow-pop), 0 0 0 10px rgba(108, 79, 224, 0.07);
+    position: relative; z-index: 2;
+  }
+  .phone-screen {
+    background: linear-gradient(180deg, #F7F4FF 0%, #FFF9F0 100%);
+    border-radius: 32px; padding: 20px 16px 18px; min-height: 480px;
+    display: flex; flex-direction: column;
+  }
+  .phone-header { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+  .phone-header .label { font-weight: 800; font-family: var(--font-head); font-size: 1rem; }
+  .phone-header .sublabel { font-size: 0.72rem; color: var(--ink-soft); font-weight: 700; }
+  .chat { display: flex; flex-direction: column; gap: 12px; margin-top: 14px; flex: 1; }
+  .bubble {
+    padding: 12px 16px; border-radius: 20px; font-size: 0.92rem; line-height: 1.5;
+    max-width: 85%; font-weight: 600;
+  }
+  .bubble-child {
+    align-self: flex-end; background: var(--purple); color: #fff;
+    border-bottom-right-radius: 6px;
+  }
+  .bubble-kizzo {
+    align-self: flex-start; background: #fff; color: var(--ink);
+    border-bottom-left-radius: 6px; box-shadow: 0 2px 10px rgba(43, 36, 64, 0.07);
+  }
+  .bubble-voice { display: inline-flex; align-items: center; gap: 8px; }
+  .voice-bars { display: inline-flex; gap: 2.5px; align-items: center; height: 14px; }
+  .voice-bars span { width: 3px; background: rgba(255, 255, 255, 0.85); border-radius: 2px; }
+  .voice-bars span:nth-child(1) { height: 6px; } .voice-bars span:nth-child(2) { height: 12px; }
+  .voice-bars span:nth-child(3) { height: 8px; } .voice-bars span:nth-child(4) { height: 14px; }
+  .voice-bars span:nth-child(5) { height: 7px; } .voice-bars span:nth-child(6) { height: 10px; }
+  .phone-mic {
+    margin-top: 16px; align-self: center; width: 64px; height: 64px; border-radius: 50%;
+    background: var(--orange); display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 6px 18px rgba(245, 155, 56, 0.45);
+  }
+  .float-badge {
+    position: absolute; background: #fff; border-radius: var(--radius-md);
+    box-shadow: var(--shadow-pop); padding: 12px 16px; z-index: 3;
+    display: flex; gap: 10px; align-items: center; font-size: 0.82rem; font-weight: 700;
+    max-width: 215px;
+  }
+  .float-badge strong { font-family: var(--font-head); display: block; font-size: 0.88rem; }
+  .float-badge span { color: var(--ink-soft); font-weight: 600; }
+  .badge-tl { top: 0; left: max(-12px, calc(50% - 285px)); }
+  .badge-br { bottom: 0; right: max(-12px, calc(50% - 285px)); }
+  @media (max-width: 560px) { .float-badge { display: none; } }
+
+  /* ── Trust bar ────────────────────────────────────── */
+  .trustbar { padding: 30px 0 10px; }
+  .trustbar-inner {
+    display: flex; flex-wrap: wrap; gap: 14px 34px; justify-content: center;
+    color: var(--ink-soft); font-weight: 700; font-size: 0.93rem;
+  }
+  .trustbar-inner > div { display: flex; align-items: center; gap: 9px; }
+  .trustbar svg { color: var(--teal); flex-shrink: 0; }
+
+  /* ── Sections ─────────────────────────────────────── */
+  section { padding: 76px 0; }
+  .section-head { text-align: center; margin: 0 auto 48px; max-width: 720px; }
+  .section-head .kicker {
+    display: inline-block; font-weight: 800; color: var(--purple);
+    font-size: 0.88rem; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 12px;
+  }
+  .section-head p { margin: 14px auto 0; color: var(--ink-soft); font-size: 1.08rem; }
+
+  /* Why-not-ChatGPT */
+  .why { background: var(--bg-soft); }
+  .why-grid { display: grid; gap: 24px; grid-template-columns: 1fr; }
+  @media (min-width: 880px) { .why-grid { grid-template-columns: 1fr 1fr; } }
+  .why-card {
+    background: var(--surface); border-radius: var(--radius-lg);
+    padding: 34px 32px; box-shadow: var(--shadow-card);
+  }
+  .why-card h3 { margin-bottom: 12px; display: flex; align-items: center; gap: 12px; }
+  .why-card p { color: var(--ink-soft); }
+  .stat-banner {
+    margin-top: 28px; background: var(--night); color: var(--night-ink);
+    border-radius: var(--radius-lg); padding: 36px 32px;
+    display: grid; gap: 24px; align-items: center; grid-template-columns: 1fr;
+  }
+  @media (min-width: 880px) { .stat-banner { grid-template-columns: auto 1fr; gap: 40px; } }
+  .stat-number {
+    font-family: var(--font-head); font-size: clamp(3rem, 7vw, 4.4rem);
+    font-weight: 800; color: var(--orange); line-height: 1; white-space: nowrap;
+  }
+  .stat-banner p { font-size: 1.05rem; }
+  .stat-banner .src { font-size: 0.82rem; opacity: 0.65; margin-top: 8px; }
+
+  /* How it works */
+  .steps { display: grid; gap: 24px; grid-template-columns: 1fr; counter-reset: step; }
+  @media (min-width: 880px) { .steps { grid-template-columns: repeat(3, 1fr); } }
+  .step {
+    background: var(--surface); border-radius: var(--radius-lg);
+    padding: 34px 28px; box-shadow: var(--shadow-card); position: relative;
+  }
+  .step-num {
+    width: 44px; height: 44px; border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-head); font-weight: 800; font-size: 1.2rem;
+    margin-bottom: 18px;
+  }
+  .step:nth-child(1) .step-num { background: var(--purple-soft); color: var(--purple); }
+  .step:nth-child(2) .step-num { background: var(--orange-soft); color: #C56F0E; }
+  .step:nth-child(3) .step-num { background: var(--teal-soft); color: #18796E; }
+  .step h3 { margin-bottom: 10px; }
+  .step p { color: var(--ink-soft); font-size: 0.98rem; }
+  .step .example {
+    margin-top: 16px; background: var(--bg); border-radius: var(--radius-sm);
+    padding: 12px 14px; font-size: 0.88rem; font-style: italic; color: var(--ink-soft);
+    border-left: 4px solid var(--purple-soft);
+  }
+
+  /* Features two-col */
+  .duo { background: var(--bg-soft); }
+  .duo-grid { display: grid; gap: 24px; grid-template-columns: 1fr; }
+  @media (min-width: 880px) { .duo-grid { grid-template-columns: 1fr 1fr; } }
+  .duo-card {
+    border-radius: var(--radius-lg); padding: 38px 34px;
+    box-shadow: var(--shadow-card);
+  }
+  .duo-card.kids { background: linear-gradient(160deg, #5B3FD6 0%, #6C4FE0 100%); color: #fff; }
+  .duo-card.parents { background: var(--surface); }
+  .duo-card .tag {
+    display: inline-block; font-weight: 800; font-size: 0.82rem;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    padding: 6px 14px; border-radius: 999px; margin-bottom: 18px;
+  }
+  .duo-card.kids .tag { background: rgba(255, 255, 255, 0.18); color: #fff; }
+  .duo-card.parents .tag { background: var(--purple-soft); color: var(--purple); }
+  .duo-card h3 { font-size: 1.5rem; margin-bottom: 20px; }
+  .feature-list { list-style: none; display: flex; flex-direction: column; gap: 16px; }
+  .feature-list li { display: flex; gap: 14px; align-items: flex-start; }
+  .feature-list .ico {
+    flex-shrink: 0; width: 40px; height: 40px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .duo-card.kids .ico { background: rgba(255, 255, 255, 0.16); }
+  .duo-card.parents .ico { background: var(--purple-soft); color: var(--purple); }
+  .feature-list strong { display: block; font-family: var(--font-head); font-size: 1.02rem; }
+  .feature-list span { font-size: 0.93rem; opacity: 0.88; font-weight: 600; }
+  .duo-card.parents .feature-list span { color: var(--ink-soft); }
+
+  /* Safety (dark) */
+  .safety { background: var(--night); color: var(--night-ink); }
+  .safety .section-head .kicker { color: var(--orange); }
+  .safety .section-head h2 { color: #fff; }
+  .safety .section-head p { color: rgba(237, 234, 250, 0.75); }
+  .safety-grid { display: grid; gap: 20px; grid-template-columns: 1fr; }
+  @media (min-width: 680px) { .safety-grid { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1000px) { .safety-grid { grid-template-columns: repeat(3, 1fr); } }
+  .safety-card {
+    background: var(--night-soft); border-radius: var(--radius-md);
+    padding: 28px 26px; border: 1px solid rgba(255, 255, 255, 0.07);
+  }
+  .safety-card .ico {
+    width: 44px; height: 44px; border-radius: 12px; margin-bottom: 16px;
+    background: rgba(245, 155, 56, 0.15); color: var(--orange);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .safety-card h3 { color: #fff; font-size: 1.08rem; margin-bottom: 8px; }
+  .safety-card p { font-size: 0.92rem; color: rgba(237, 234, 250, 0.72); }
+  .safety-promise {
+    margin-top: 36px; text-align: center; background: rgba(245, 155, 56, 0.12);
+    border: 1px solid rgba(245, 155, 56, 0.35); border-radius: var(--radius-md);
+    padding: 22px 28px; font-family: var(--font-head); font-weight: 700; font-size: 1.15rem;
+    color: #fff;
+  }
+
+  /* Founder */
+  .founder-card {
+    display: grid; gap: 32px; align-items: center; grid-template-columns: 1fr;
+    background: var(--surface); border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card); padding: 42px 36px;
+  }
+  @media (min-width: 820px) { .founder-card { grid-template-columns: auto 1fr; } }
+  .founder-avatar {
+    width: 110px; height: 110px; border-radius: 50%;
+    background: var(--purple-soft); display: flex; align-items: center; justify-content: center;
+    margin: 0 auto;
+  }
+  .founder-card blockquote { font-size: 1.12rem; color: var(--ink); font-weight: 600; }
+  .founder-card cite { display: block; margin-top: 16px; font-style: normal; color: var(--ink-soft); font-weight: 700; font-size: 0.95rem; }
+
+  /* Science strip */
+  .science { padding: 0 0 76px; }
+  .science-grid { display: grid; gap: 18px; grid-template-columns: 1fr; }
+  @media (min-width: 880px) { .science-grid { grid-template-columns: repeat(3, 1fr); } }
+  .science-card {
+    background: var(--surface); border-radius: var(--radius-md);
+    padding: 26px 24px; box-shadow: var(--shadow-card);
+  }
+  .science-card h3 { font-size: 1rem; margin-bottom: 8px; color: var(--purple); }
+  .science-card p { font-size: 0.92rem; color: var(--ink-soft); }
+
+  /* Pricing */
+  .pricing { background: var(--bg-soft); }
+  .toggle-wrap { display: flex; justify-content: center; align-items: center; gap: 14px; margin-bottom: 42px; flex-wrap: wrap; }
+  .toggle-label { font-weight: 800; font-size: 0.98rem; color: var(--ink-soft); }
+  .toggle-label.active { color: var(--ink); }
+  .toggle {
+    width: 60px; height: 32px; border-radius: 999px; background: #8E86A8;
+    border: none; cursor: pointer; position: relative; flex-shrink: 0;
+    transition: background 0.2s ease;
+  }
+  .toggle[aria-checked="true"] { background: var(--purple); }
+  /* Invisible 44px+ hit area without changing the visual size */
+  .toggle::before { content: ""; position: absolute; inset: -8px; }
+  .toggle::after {
+    content: ""; position: absolute; top: 4px; left: 4px;
+    width: 24px; height: 24px; border-radius: 50%; background: #fff;
+    transition: transform 0.2s ease; box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+  }
+  .toggle[aria-checked="true"]::after { transform: translateX(28px); }
+  .toggle-label { cursor: pointer; }
+  .save-pill {
+    background: var(--teal-soft); color: #18796E; font-weight: 800;
+    font-size: 0.8rem; padding: 5px 12px; border-radius: 999px;
+  }
+  .plans { display: grid; gap: 24px; grid-template-columns: 1fr; align-items: stretch; }
+  @media (min-width: 920px) { .plans { grid-template-columns: repeat(3, 1fr); } }
+  .plan {
+    background: var(--surface); border-radius: var(--radius-lg);
+    padding: 36px 30px; box-shadow: var(--shadow-card);
+    display: flex; flex-direction: column; position: relative;
+  }
+  .plan.featured {
+    box-shadow: var(--shadow-pop);
+    border: 3px solid var(--purple);
+  }
+  .plan-flag {
+    position: absolute; top: -16px; left: 50%; transform: translateX(-50%);
+    background: var(--purple); color: #fff; font-family: var(--font-head);
+    font-weight: 700; font-size: 0.82rem; padding: 6px 18px; border-radius: 999px;
+    white-space: nowrap;
+  }
+  .plan h3 { font-size: 1.3rem; margin-bottom: 4px; }
+  .plan .plan-for { color: var(--ink-soft); font-size: 0.9rem; font-weight: 600; margin-bottom: 18px; }
+  .price { font-family: var(--font-head); font-weight: 800; font-size: 2.6rem; line-height: 1; font-variant-numeric: tabular-nums; }
+  .price .per { font-size: 1rem; color: var(--ink-soft); font-weight: 700; }
+  .price-was { font-family: var(--font-head); font-size: 1.3rem; font-weight: 700; color: var(--ink-soft); text-decoration: line-through; opacity: 0.6; margin-right: 8px; }
+  .price-was:empty { display: none; }
+  .price-note { font-size: 0.83rem; color: var(--ink-soft); font-weight: 700; min-height: 1.4em; margin-top: 6px; }
+  .plan ul { list-style: none; margin: 24px 0 28px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+  .plan li { display: flex; gap: 10px; align-items: flex-start; font-size: 0.95rem; font-weight: 600; color: var(--ink-soft); }
+  .plan li.strong { color: var(--ink); font-weight: 800; }
+  .plan li svg { flex-shrink: 0; margin-top: 3px; color: var(--teal); }
+  .pricing-stance {
+    margin-top: 38px; text-align: center; font-family: var(--font-head);
+    font-weight: 700; font-size: 1.18rem; color: var(--ink);
+  }
+  .pricing-stance .sub { display: block; font-family: var(--font-body); font-weight: 600; font-size: 0.95rem; color: var(--ink-soft); margin-top: 6px; }
+
+  /* FAQ */
+  .faq-list { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+  .faq-item {
+    background: var(--surface); border-radius: var(--radius-md);
+    box-shadow: var(--shadow-card); overflow: hidden;
+  }
+  .faq-item summary {
+    cursor: pointer; padding: 22px 26px; font-family: var(--font-head);
+    font-weight: 700; font-size: 1.05rem; list-style: none;
+    display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    min-height: 48px;
+  }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary .chev { transition: transform 0.2s ease; flex-shrink: 0; color: var(--purple); }
+  .faq-item[open] summary .chev { transform: rotate(180deg); }
+  .faq-item .answer { padding: 0 26px 24px; color: var(--ink-soft); font-size: 0.98rem; }
+  .faq-item .answer p + p { margin-top: 10px; }
+
+  /* Final CTA */
+  .final {
+    background: linear-gradient(160deg, #5B3FD6 0%, #6C4FE0 100%);
+    color: #fff; text-align: center; border-radius: var(--radius-lg);
+    padding: 64px 32px; margin: 0 auto;
+    width: min(1072px, calc(100% - 48px));
+  }
+  .final h2 { color: #fff; margin-bottom: 14px; }
+  .final p { color: rgba(255, 255, 255, 0.92); margin: 0 auto 32px; font-size: 1.1rem; }
+  .final .hero-note { justify-content: center; color: rgba(255, 255, 255, 0.95); margin-top: 20px; }
+  @media (max-width: 560px) { .final { padding: 48px 24px; } }
+  /* Footer */
+  footer { padding: 56px 0 40px; }
+  .footer-grid {
+    display: flex; flex-wrap: wrap; gap: 32px; justify-content: space-between; align-items: flex-start;
+  }
+  .footer-brand { max-width: 320px; }
+  .footer-brand p { color: var(--ink-soft); font-size: 0.92rem; margin-top: 12px; }
+  .footer-links { display: flex; gap: 48px; flex-wrap: wrap; }
+  .footer-links h3 { font-size: 0.95rem; margin-bottom: 8px; }
+  .footer-links ul { list-style: none; display: flex; flex-direction: column; gap: 2px; }
+  .footer-links a, .footer-links .soon { color: var(--ink-soft); text-decoration: none; font-size: 0.92rem; font-weight: 600; display: inline-block; padding: 6px 0; }
+  .footer-links a:hover { color: var(--purple); }
+  .footer-links .soon { opacity: 0.7; }
+  .footer-bottom {
+    margin-top: 44px; padding-top: 24px; border-top: 1px solid rgba(43, 36, 64, 0.1);
+    display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between;
+    color: var(--ink-soft); font-size: 0.85rem; font-weight: 600;
+  }
+
+  /* Scroll reveal — only hides when JS is active, so no-JS shows everything */
+  .js .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.55s ease, transform 0.55s ease; }
+  .js .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .js .reveal { opacity: 1; transform: none; } }
+
+  /* Waitlist form */
+  .waitlist-form { display: flex; gap: 12px; max-width: 460px; margin: 0 auto; flex-wrap: wrap; justify-content: center; }
+  .waitlist-form input {
+    flex: 1; min-width: 220px; min-height: 54px; padding: 0 20px;
+    border-radius: 999px; border: none; font-family: var(--font-body);
+    font-size: 1rem; font-weight: 600; color: var(--ink); background: #fff;
+  }
+  .waitlist-form input::placeholder { color: #9a93ac; }
+  .waitlist-form .btn { min-height: 54px; white-space: nowrap; }
+  .waitlist-success {
+    display: none; background: rgba(255, 255, 255, 0.15); border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: var(--radius-md); padding: 20px 26px; max-width: 460px; margin: 0 auto;
+    font-family: var(--font-head); font-weight: 700; font-size: 1.1rem; color: #fff;
+  }
+  .soft-badges { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 28px; opacity: 0.85; }
+  .soft-badge {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: rgba(34, 28, 58, 0.55); color: #fff; padding: 10px 18px;
+    border-radius: 12px; font-size: 0.85rem; font-weight: 700;
+  }
+
+  /* Social proof / momentum */
+  .social-proof { display: flex; align-items: center; gap: 12px; margin-top: 22px; flex-wrap: wrap; }
+  .avatar-stack { display: inline-flex; flex-shrink: 0; }
+  .avatar-stack span {
+    width: 36px; height: 36px; border-radius: 50%; border: 2.5px solid var(--bg);
+    margin-left: -12px; display: inline-flex; align-items: center; justify-content: center;
+    font-family: var(--font-head); font-weight: 800; font-size: 0.85rem; color: #fff;
+  }
+  .avatar-stack span:first-child { margin-left: 0; }
+  .social-proof p { font-size: 0.93rem; font-weight: 700; color: var(--ink-soft); margin: 0; max-width: 30ch; }
+  .social-proof strong { color: var(--ink); }
+
+  /* Mid-page CTA band */
+  .cta-band { padding: 0 0 76px; }
+  .cta-band .inner {
+    max-width: 880px; margin: 0 auto; background: var(--surface);
+    border-radius: var(--radius-lg); box-shadow: var(--shadow-card);
+    padding: 48px 40px; text-align: center;
+  }
+  .cta-band h2 { margin-bottom: 10px; }
+  .cta-band p { color: var(--ink-soft); margin: 0 auto 26px; font-size: 1.06rem; }
+
+  /* Founders perks in the waitlist */
+  .founders-perks {
+    list-style: none; display: flex; flex-wrap: wrap; gap: 10px 22px;
+    justify-content: center; max-width: 640px; margin: 0 auto 28px;
+  }
+  .founders-perks li { display: flex; align-items: center; gap: 9px; color: #fff; font-weight: 700; font-size: 0.96rem; }
+  .founders-perks svg { flex-shrink: 0; opacity: 0.95; }
+  .waitlist-share { display: block; margin-top: 14px; font-family: var(--font-body); font-size: 0.9rem; font-weight: 600; color: rgba(255,255,255,0.85); }
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Naar de inhoud</a>
+
+<!-- ══ NAV ══ -->
+<nav class="nav" id="nav" aria-label="Hoofdnavigatie">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo" aria-label="Kizzo Learn, naar boven">
+      <svg width="38" height="38" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <circle cx="32" cy="34" r="26" fill="#6C4FE0"/>
+        <ellipse cx="32" cy="42" rx="14" ry="12" fill="#EFEAFE"/>
+        <circle cx="24" cy="28" r="8" fill="#fff"/><circle cx="40" cy="28" r="8" fill="#fff"/>
+        <circle cx="25.5" cy="29" r="3.5" fill="#2B2440"/><circle cx="38.5" cy="29" r="3.5" fill="#2B2440"/>
+        <path d="M32 33 L29 38 H35 Z" fill="#F59B38"/>
+        <path d="M14 18 L22 12 L24 20" fill="#6C4FE0"/><path d="M50 18 L42 12 L40 20" fill="#6C4FE0"/>
+        <circle cx="32" cy="44" r="3" fill="#F59B38" opacity="0.85"/>
+      </svg>
+      Kizzo
+    </a>
+    <ul class="nav-links">
+      <li><a href="#hoe">Hoe het werkt</a></li>
+      <li><a href="#ouders">Voor ouders</a></li>
+      <li><a href="#veiligheid">Veiligheid</a></li>
+      <li><a href="#prijzen">Prijzen</a></li>
+      <li><a href="#faq">Vragen</a></li>
+    </ul>
+    <a href="#wachtlijst" class="btn btn-primary btn-sm">Vroege toegang</a>
+  </div>
+</nav>
+
+<main id="main">
+
+<!-- ══ HERO ══ -->
+<header class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="hero-eyebrow">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Gemaakt in Nederland, gebouwd voor nieuwsgierige kinderen
+      </span>
+      <h1>Voor het kind dat <span class="accent">alles</span> wil weten</h1>
+      <p class="hero-sub">
+        Kizzo is de veilige plek waar je kind alles kan ontdekken wat er in dat koppie omgaat.
+        Over de natuur, de planeten, waarom de lucht blauw is. Op eigen tempo, op eigen interesse.
+        Geen vraag-antwoord, maar een echt gesprek dat op gang komt: Kizzo vertelt, vraagt door en motiveert,
+        zodat de ene "waarom?" de volgende wordt. Gewoon door te praten, dus ook als je kind nog niet kan lezen.
+        En jij monitort, stuurt bij en begrenst, allemaal aan de achterkant.
+      </p>
+      <div class="hero-ctas">
+        <a href="#wachtlijst" class="btn btn-primary">Krijg vroege toegang</a>
+        <a href="#hoe" class="btn btn-ghost">Bekijk hoe het werkt</a>
+      </div>
+      <div class="hero-note">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+        We starten besloten, met de eerste gezinnen. Meld je aan en begin gratis, zonder creditcard.
+      </div>
+      <!-- Vul "AANTAL" met het echte aantal aangemelde gezinnen zodra je dat hebt; tot die tijd werkt de tekst ook zonder getal. -->
+      <div class="social-proof">
+        <span class="avatar-stack" aria-hidden="true">
+          <span style="background:#6C4FE0">EV</span>
+          <span style="background:#F59B38">JD</span>
+          <span style="background:#2BB3A3">SM</span>
+          <span style="background:#8B6FF2">RK</span>
+        </span>
+        <p>Word een van de eerste gezinnen die <strong>Kizzo mee veilig en goed maken</strong>, voordat we breed opengaan.</p>
+      </div>
+    </div>
+
+    <div class="phone-wrap">
+      <div class="float-badge badge-tl">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6C4FE0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19v3"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><rect x="9" y="2" width="6" height="13" rx="3"/></svg>
+        <div><strong>Praat gewoon</strong><span>Ook voor kinderen die nog niet kunnen lezen</span></div>
+      </div>
+      <div class="phone" role="img" aria-label="Voorbeeldgesprek in de Kizzo-app: een kind vraagt waarom de maan soms maar half is. Kizzo vertelt het kort en helder, vraagt zelf door en motiveert, en het kind reageert nieuwsgierig terug. Zo ontstaat een echt gesprek dat blijft lopen.">
+        <div class="phone-screen">
+          <div class="phone-header">
+            <svg width="40" height="40" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <circle cx="32" cy="34" r="26" fill="#6C4FE0"/>
+              <ellipse cx="32" cy="42" rx="14" ry="12" fill="#EFEAFE"/>
+              <circle cx="24" cy="28" r="8" fill="#fff"/><circle cx="40" cy="28" r="8" fill="#fff"/>
+              <circle cx="25.5" cy="29" r="3.5" fill="#2B2440"/><circle cx="38.5" cy="29" r="3.5" fill="#2B2440"/>
+              <path d="M32 33 L29 38 H35 Z" fill="#F59B38"/>
+              <path d="M14 18 L22 12 L24 20" fill="#6C4FE0"/><path d="M50 18 L42 12 L40 20" fill="#6C4FE0"/>
+              <circle cx="32" cy="44" r="3" fill="#F59B38" opacity="0.85"/>
+            </svg>
+            <div>
+              <div class="label">Kizzo</div>
+              <div class="sublabel">computer-uil · geen echte uil</div>
+            </div>
+          </div>
+          <div class="chat">
+            <div class="bubble bubble-child bubble-voice">
+              <span class="voice-bars" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></span>
+              "Waarom is de maan soms maar half?"
+            </div>
+            <div class="bubble bubble-kizzo">Omdat de zon maar één kant van de maan beschijnt. Het stuk in het donker zien wij niet, dus lijkt hij een halve! 🌙</div>
+            <div class="bubble bubble-kizzo">En wist je dat de maan zelf nóóit van vorm verandert? Zullen we uitvinden waarom hij soms helemaal verdwijnt?</div>
+            <div class="bubble bubble-child">Ja! Waar gaat ie dan heen?</div>
+            <div class="bubble bubble-kizzo">Wat een goede vraag, daar word ik zelf ook nieuwsgierig van! Kom, ik laat het je zien. 🔭</div>
+          </div>
+          <div class="phone-mic" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19v3"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><rect x="9" y="2" width="6" height="13" rx="3"/></svg>
+          </div>
+        </div>
+      </div>
+      <div class="float-badge badge-br">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2BB3A3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+        <div><strong>Jij volgt mee</strong><span>Zie waar de nieuwsgierigheid van je kind heen gaat</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ══ TRUST BAR ══ -->
+<div class="trustbar">
+  <div class="container trustbar-inner">
+    <div>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+      Gebouwd volgens AVG en COPPA
+    </div>
+    <div>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/></svg>
+      Geen advertenties, geen tracking
+    </div>
+    <div>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+      Een leerhulp, geen AI-vriendje
+    </div>
+    <div>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      Nooit verkocht, nooit voor AI-training
+    </div>
+  </div>
+</div>
+
+<!-- ══ HOW IT WORKS ══ -->
+<section id="hoe" aria-labelledby="hoe-title">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">Zo werkt het</span>
+      <h2 id="hoe-title">De ene "waarom?" wordt de volgende</h2>
+      <p>Kizzo voedt de nieuwsgierigheid van je kind in plaats van die te stillen. Zo gaat dat:</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal">
+        <div class="step-num" aria-hidden="true">1</div>
+        <h3>Je kind vraagt iets</h3>
+        <p>Met de stem (ideaal voor 4 tot 7 jaar, lezen is niet nodig) of met het toetsenbord. Over alles wat er in dat koppie omgaat: de ruimte, dino's, waarom mensen dromen.</p>
+        <div class="example">"Waarom kan een vogel vliegen en ik niet?"</div>
+      </div>
+      <div class="step reveal">
+        <div class="step-num" aria-hidden="true">2</div>
+        <h3>Kizzo vertelt het, en vraagt door</h3>
+        <p>Een helder antwoord op het niveau van je kind, en dan een nieuwe vraag terug die een deurtje opent. Zo blijft je kind zelf ontdekken in plaats van een antwoord te consumeren.</p>
+        <div class="example">"...want vogels hebben holle botten, daardoor zijn ze superlicht. Wil je weten wat er nog meer kan vliegen zonder vleugels?"</div>
+      </div>
+      <div class="step reveal">
+        <div class="step-num" aria-hidden="true">3</div>
+        <h3>Jij volgt mee en stuurt bij</h3>
+        <p>In je ouderportaal zie je waar de nieuwsgierigheid van je kind heen gaat, je leest elk gesprek terug, en je stuurt bij als dat nodig is. Bijvoorbeeld als er een hyperfocus ontstaat en je samen een nieuw onderwerp wilt aanboren.</p>
+        <div class="example">"Drie weken alleen over dino's? Je ziet het, en je kunt Kizzo vragen af en toe een nieuw deurtje te openen."</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOR KIDS / FOR PARENTS ══ -->
+<section id="ouders" class="duo" aria-labelledby="duo-title">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">Voor allebei gebouwd</span>
+      <h2 id="duo-title">Je kind ontdekt vrij. Jij houdt de teugels.</h2>
+      <p>Kizzo stimuleert, motiveert en leert je kind. En jij monitort, stuurt bij en begrenst, allemaal aan de achterkant.</p>
+    </div>
+    <div class="duo-grid">
+      <div class="duo-card kids reveal">
+        <span class="tag">Voor je kind</span>
+        <h3>Een maatje voor alles wat je wilt weten</h3>
+        <ul class="feature-list">
+          <li>
+            <span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M8 12h.01"/><path d="M12 12h.01"/><path d="M16 12h.01"/></svg></span>
+            <div><strong>Antwoord, en dan een nieuwe vraag</strong><span>Kizzo vertelt het, en opent daarna een nieuw deurtje. Zo wordt elke "waarom?" een avontuur in plaats van een eindpunt.</span></div>
+          </li>
+          <li>
+            <span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19v3"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><rect x="9" y="2" width="6" height="13" rx="3"/></svg></span>
+            <div><strong>Praten, niet typen</strong><span>Kizzo luistert en praat terug. Ook als je kind nog geen letter kan lezen.</span></div>
+          </li>
+          <li>
+            <span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>
+            <div><strong>Op eigen tempo, op eigen interesse</strong><span>Geen lesplan, geen druk. Je kind volgt z'n eigen nieuwsgierigheid, en Kizzo past zich aan de leeftijd aan, van kleuter tot groep 8.</span></div>
+          </li>
+          <li>
+            <span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l2 2"/></svg></span>
+            <div><strong>Onthoudt waar je nieuwsgierig naar was</strong><span>"Gisteren vroeg je hoe vulkanen werken. Wil je weten wat er onder de grond zit?"</span></div>
+          </li>
+        </ul>
+      </div>
+      <div class="duo-card parents reveal">
+        <span class="tag">Voor jou</span>
+        <h3>Aan de achterkant houd jij alles in de hand</h3>
+        <ul class="feature-list">
+          <li>
+            <span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></span>
+            <div><strong>Monitoren</strong><span>Zie in welke onderwerpen je kind duikt, van planeten tot insecten, en lees elk gesprek terug. Volledig transparant, ook in het gratis abonnement.</span></div>
+          </li>
+          <li>
+            <span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="4" y1="21" y2="14"/><line x1="4" x2="4" y1="10" y2="3"/><line x1="12" x2="12" y1="21" y2="12"/><line x1="12" x2="12" y1="8" y2="3"/><line x1="20" x2="20" y1="21" y2="16"/><line x1="20" x2="20" y1="12" y2="3"/><line x1="2" x2="6" y1="14" y2="14"/><line x1="10" x2="14" y1="8" y2="8"/><line x1="18" x2="22" y1="16" y2="16"/></svg></span>
+            <div><strong>Bijsturen</strong><span>Ontstaat er een hyperfocus? Vraag Kizzo om af en toe een nieuw deurtje te openen. Met het Kizzo Kompas bepaal je per kind ook hoe Kizzo omgaat met gevoelige onderwerpen.</span></div>
+          </li>
+          <li>
+            <span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span>
+            <div><strong>Begrenzen</strong><span>Stel per kind een dagelijkse tijdslimiet in en bepaal welke onderwerpen wel en niet langskomen. Kizzo rondt vriendelijk af, zonder gezeur en zonder zeurende meldingen.</span></div>
+          </li>
+          <li>
+            <span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span>
+            <div><strong>En elke week: "Dit vroeg je kind deze week"</strong><span>Met kant-en-klare gespreksstarters voor aan tafel, uit de échte ontdekkingen van jouw kind.</span></div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SAFETY ══ -->
+<section id="veiligheid" class="safety" aria-labelledby="veiligheid-title">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">Veiligheid</span>
+      <h2 id="veiligheid-title">Zo veilig dat je je kind vrij laat ontdekken</h2>
+      <p>Vrij rondvragen kan alleen als jij je geen zorgen hoeft te maken. Daarom geen kleine lettertjes, maar concrete regels die in de techniek zijn vastgelegd. Dit beloven we, zwart op wit:</p>
+    </div>
+    <div class="safety-grid">
+      <div class="safety-card reveal">
+        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div>
+        <h3>Dubbele controle op elk bericht</h3>
+        <p>Alles wat je kind vraagt én alles wat Kizzo antwoordt, gaat door een aparte veiligheidscontrole. Twijfelt het systeem? Dan ziet je kind een veilig standaardantwoord, nooit het twijfelgeval.</p>
+      </div>
+      <div class="safety-card reveal">
+        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg></div>
+        <h3>Een eerlijke uil</h3>
+        <p>Kizzo vertelt je kind zelf, in kindertaal, dat het een computerprogramma is en geen echte vriend. Het zegt nooit "ik mis je" en doet nooit alsof het gevoelens heeft. Een hulpje, geen vriendje.</p>
+      </div>
+      <div class="safety-card reveal">
+        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.7 14a6.9 6.9 0 0 0 .3-2V5l-8-3-3.2 1.2"/><path d="m2 2 20 20"/><path d="M4.7 4.7 4 5v7c0 6 8 10 8 10a20.3 20.3 0 0 0 5.6-4.1"/></svg></div>
+        <h3>Geen verslavingstrucs</h3>
+        <p>Geen streaks die "kapot" kunnen, geen pushmeldingen naar je kind, geen uil die smeekt om terug te komen. Kizzo viert nieuwsgierigheid, niet schermtijd. Europese regels verbieden het uitbuiten van de kwetsbaarheid van kinderen, en wij gaan uit overtuiging nog een stap verder.</p>
+      </div>
+      <div class="safety-card reveal">
+        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+        <h3>Een vangnet voor zware momenten</h3>
+        <p>Vertelt een kind iets ernstigs, dan gaat Kizzo niet zelf therapeutje spelen. Een vast protocol verwijst warm door naar De Kindertelefoon (0800-0432) en jij krijgt een melding waar dat passend is. Het volledige protocol publiceren we openbaar op deze site.</p>
+      </div>
+      <div class="safety-card reveal">
+        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+        <h3>Spraak wordt direct gewist</h3>
+        <p>De stemopname van je kind wordt meteen na het omzetten naar tekst verwijderd. Wij bewaren zelf nooit audio, en onze spraakverwerker mag de opname nergens anders voor gebruiken. Kindergegevens worden nooit verkocht en nooit gebruikt om AI-modellen te trainen. Gesprekken kun je altijd zelf verwijderen.</p>
+      </div>
+      <div class="safety-card reveal">
+        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg></div>
+        <h3>Gebouwd op de Europese regels</h3>
+        <p>Kizzo is gebouwd volgens de eisen van de AVG, de Amerikaanse kinderprivacywet COPPA en de Europese AI-verordening (AI Act). De privacy-beoordeling (DPIA) ronden we vóór de lancering af en publiceren we in samenvatting op deze site.</p>
+      </div>
+    </div>
+    <p class="safety-promise reveal">Veiligheid zit bij Kizzo nooit achter een betaalmuur. Ook gratis krijg je álle bescherming en zie je álle gesprekken.</p>
+  </div>
+</section>
+
+<!-- ══ MID-PAGE CTA ══ -->
+<section class="cta-band" aria-label="Schrijf je in voor vroege toegang">
+  <div class="container">
+    <div class="inner reveal">
+      <h2>Klaar om je kind veilig te laten ontdekken?</h2>
+      <p>We openen Kizzo eerst voor een kleine groep gezinnen. Doe mee en help hem vormgeven voordat we breed gaan.</p>
+      <a href="#wachtlijst" class="btn btn-primary">Krijg vroege toegang</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOUNDER ══ -->
+<section aria-labelledby="founder-title">
+  <div class="container">
+    <h2 id="founder-title" class="sr-only">Van de maker</h2>
+    <div class="founder-card reveal">
+      <div class="founder-avatar" aria-hidden="true">
+        <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#6C4FE0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </div>
+      <div>
+        <blockquote>
+          "Mijn zoons vragen me elke dag dingen waar ik het antwoord niet op weet. Waarom spuugt een vulkaan? Kan een vis verdrinken? Ik wilde een plek waar ze dat veilig kunnen uitzoeken, zonder dat een chatbot het denkwerk van ze overneemt, en waar ik gewoon kan zien wat ze daar doen. Die bestond niet. Dus heb ik hem gebouwd, eerst voor Owen en Jake, nu voor jouw kinderen."
+        </blockquote>
+        <cite>Tim, vader van twee en maker van Kizzo Learn</cite>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ REASSURANCE / NIET LUI ══ -->
+<section class="why" aria-labelledby="why-title">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">Eén ding dat ouders vaak vragen</span>
+      <h2 id="why-title">En nee, het maakt je kind niet lui</h2>
+      <p>De zorg bij AI is dat een kind alleen nog maar antwoorden consumeert. Kizzo is precies andersom gebouwd.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card reveal">
+        <h3>
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#D9534F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg>
+          Een gewone chatbot
+        </h3>
+        <p>Geeft het antwoord, en daar stopt het. Het kind leest het, sluit af, en denkt zelf niet verder. Bovendien: ChatGPT is officieel 13+ en Gemini is voor kinderen onder de 13 in de hele EER, dus ook in Nederland, geblokkeerd. Geen van beide is gebouwd voor een kind van zes.</p>
+      </div>
+      <div class="why-card reveal">
+        <h3>
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2BB3A3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+          Kizzo
+        </h3>
+        <p>Geeft antwoord én een nieuwe vraag terug, zodat je kind verder wil ontdekken. En komt er een echte huiswerkvraag voorbij, dan geeft Kizzo hints in plaats van de kant-en-klare uitkomst, zodat het denkwerk bij je kind blijft.</p>
+      </div>
+    </div>
+    <div class="stat-banner reveal">
+      <div class="stat-number">17%</div>
+      <div>
+        <p>Zoveel slechter scoorden leerlingen op een zelfstandige toets nadat ze een gewone chatbot als afkijkmachine gebruikten. Kregen ze dezelfde AI mét hint-eerst-begeleiding, dan was die schade niet meer meetbaar. Op dat principe (het denkwerk bij het kind houden) is Kizzo gebouwd.</p>
+        <p class="src">Bron: Bastani et al. (2024), gerandomiseerd onderzoek onder bijna 1.000 middelbare scholieren bij wiskunde, Wharton / University of Pennsylvania.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SCIENCE STRIP ══ -->
+<section class="science" aria-labelledby="science-title">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">Geen marketingpraat</span>
+      <h2 id="science-title">Elke keuze in Kizzo is onderbouwd</h2>
+    </div>
+    <div class="science-grid">
+      <div class="science-card reveal">
+        <h3>Een vraag terug houdt nieuwsgierigheid levend</h3>
+        <p>Nieuwsgierigheid ontstaat door het gat tussen wat je weet en wat je wilt weten. Door na elk antwoord een nieuw deurtje te openen, houdt Kizzo dat gat steeds een stapje verder open. En nieuwsgierige hersenen onthouden beter.</p>
+      </div>
+      <div class="science-card reveal">
+        <h3>Lof voor inzet, niet voor slimheid</h3>
+        <p>"Wat ben jij slim" maakt kinderen juist onzekerder bij een volgende tegenslag. Kizzo prijst daarom altijd de aanpak en het doorzetten, nooit het kind als "slim". Dat zit letterlijk in de regels van de uil.</p>
+      </div>
+      <div class="science-card reveal">
+        <h3>Terug-uitleggen werkt het best</h3>
+        <p>Iets in je eigen woorden uitleggen is een van de sterkste leertechnieken die er zijn. Kizzo vraagt je kind daarom regelmatig om het zélf nog eens uit te leggen. Het kind wordt de leraar.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PRICING ══ -->
+<section id="prijzen" class="pricing" aria-labelledby="prijzen-title">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">Prijzen</span>
+      <h2 id="prijzen-title">Begin gratis. Blijf omdat je kind blijft vragen.</h2>
+      <p>Geen creditcard nodig om te starten. Maandelijks opzegbaar, ook in de zomervakantie.</p>
+    </div>
+
+    <div class="toggle-wrap">
+      <span class="toggle-label" id="lbl-month">Per maand</span>
+      <button class="toggle" id="billing-toggle" role="switch" aria-checked="true" aria-label="Jaarlijkse prijzen"></button>
+      <span class="toggle-label active" id="lbl-year">Per jaar</span>
+      <span class="save-pill">Jaarlijks: tot 3 maanden gratis</span>
+    </div>
+
+    <div class="plans">
+      <div class="plan reveal">
+        <h3>Gratis</h3>
+        <p class="plan-for">Om Kizzo écht te leren kennen</p>
+        <div class="price">€0</div>
+        <p class="price-note">voor altijd</p>
+        <ul>
+          <li class="strong"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>3 gesprekken per dag</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>2 kindprofielen</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Praten én typen, in NL en EN</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Álle veiligheid en álle transcripten</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Geen creditcard nodig</li>
+        </ul>
+        <a href="#wachtlijst" class="btn btn-ghost">Zet me op de lijst</a>
+      </div>
+
+      <div class="plan featured reveal">
+        <span class="plan-flag">Onze aanrader</span>
+        <h3>Premium</h3>
+        <p class="plan-for">Voor het kind dat niet stopt met vragen</p>
+        <div class="price"><span class="price-was" data-month="" data-year="€7,99">€7,99</span><span data-month="€7,99" data-year="€5,99">€5,99</span><span class="per">/maand</span></div>
+        <p class="price-note" data-month="maandelijks opzegbaar" data-year="€71,88 per jaar · bespaar 25%">€71,88 per jaar · bespaar 25%</p>
+        <ul>
+          <li class="strong"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Onbeperkt gesprekken</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Alles van Gratis</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Wekelijks overzicht met gespreksstarters voor aan tafel</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Leerreis per kind: volg hoe de nieuwsgierigheid van je kind groeit</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Speel-Engels: spelenderwijs Engels oefenen</li>
+        </ul>
+        <a href="#wachtlijst" class="btn btn-primary">Ik wil Premium</a>
+      </div>
+
+      <div class="plan reveal">
+        <h3>Familie</h3>
+        <p class="plan-for">Voor het hele nest</p>
+        <div class="price"><span class="price-was" data-month="" data-year="€12,99">€12,99</span><span data-month="€12,99" data-year="€9,99">€9,99</span><span class="per">/maand</span></div>
+        <p class="price-note" data-month="maandelijks opzegbaar" data-year="€119,88 per jaar · bespaar 23%">€119,88 per jaar · bespaar 23%</p>
+        <ul>
+          <li class="strong"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Tot 5 kindprofielen</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Alles van Premium</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Wekelijkse familie-missie voor het weekend</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Gezamenlijke ontdekkingenmuur voor broertjes en zusjes</li>
+        </ul>
+        <a href="#wachtlijst" class="btn btn-ghost">Ik wil Familie</a>
+      </div>
+    </div>
+
+    <p class="pricing-stance reveal">
+      Wat je ook kiest: je ziet altijd alles wat je kind met Kizzo bespreekt.
+      <span class="sub">Transparantie en veiligheid verkopen we niet. Die krijg je.</span>
+    </p>
+  </div>
+</section>
+
+<!-- ══ FAQ ══ -->
+<section id="faq" aria-labelledby="faq-title">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">Veelgestelde vragen</span>
+      <h2 id="faq-title">Wat ouders ons vragen</h2>
+    </div>
+    <div class="faq-list">
+      <details class="faq-item reveal">
+        <summary>Is dit niet gewoon ChatGPT in een uilenpakje?<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <div class="answer">
+          <p>Nee, en het verschil zit precies waar het ertoe doet. Een gewone chatbot geeft het antwoord en daar stopt het. Kizzo geeft antwoord én stelt een nieuwe vraag terug, zodat je kind verder wil ontdekken. Bij een echte huiswerkvraag geeft Kizzo hints in plaats van de kant-en-klare uitkomst, zodat het denkwerk bij je kind blijft. Daar bovenop: dubbele veiligheidscontrole op elk bericht, een vast crisisprotocol, ouderinzicht in alles, en taal die per leeftijd verschilt. Niets daarvan zit in een gewone chatbot, die overigens officieel ook helemaal niet voor kinderen onder de 13 is.</p>
+        </div>
+      </details>
+      <details class="faq-item reveal">
+        <summary>Wordt mijn kind niet "vriendjes" met een computer?<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <div class="answer">
+          <p>Daar hebben we Kizzo bewust tegen ontworpen. Kizzo vertelt je kind zelf dat het een computerprogramma is, claimt nooit gevoelens of vriendschap, en verwijst persoonlijke onderwerpen actief door naar jou ("dat klinkt als iets om aan papa of mama te vertellen!"). Geen pushmeldingen, geen "ik heb je gemist". Kizzo is een hulpje bij het leren, zoals een rekenmachine of een atlas. Alleen eentje die terugpraat.</p>
+        </div>
+      </details>
+      <details class="faq-item reveal">
+        <summary>Wat gebeurt er met de gegevens van mijn kind?<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <div class="answer">
+          <p>Zo min mogelijk, zo kort mogelijk. We slaan alleen een roepnaam, leeftijdsgroep en taal op, geen achternaam of geboortedatum. Stemopnames worden direct na het omzetten naar tekst gewist. Gesprekken bewaren we standaard 12 maanden en kun je altijd zelf verwijderen. Kindergegevens worden nooit verkocht, nooit gebruikt voor advertenties en nooit gebruikt om AI-modellen te trainen. Je kunt op elk moment alles exporteren of je account volledig laten wissen.</p>
+        </div>
+      </details>
+      <details class="faq-item reveal">
+        <summary>Wat als mijn kind iets ernstigs vertelt?<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <div class="answer">
+          <p>Dan gaat Kizzo niet zelf hulpverlener spelen. Een vast protocol, dat buiten de AI om draait en dat we openbaar op deze site publiceren, geeft een warme, korte reactie en verwijst je kind naar De Kindertelefoon (0800-0432). Bij signalen van somberheid krijg jij een melding in je ouderoverzicht. Eén uitzondering, en die leggen we eerlijk uit: bij signalen van mishandeling verwijzen we het kind naar De Kindertelefoon en Veilig Thuis zonder automatische oudermelding, dezelfde vertrouwelijkheid die De Kindertelefoon zelf hanteert (de ouder zou immers betrokken kunnen zijn).</p>
+        </div>
+      </details>
+      <details class="faq-item reveal">
+        <summary>Wat als mijn kind in één onderwerp blijft hangen?<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <div class="answer">
+          <p>Een diepe interesse is vaak juist iets moois, dus dat hoeft geen probleem te zijn. Maar zie je in je ouderportaal dat het een hyperfocus wordt, dan kun je Kizzo vragen om af en toe een nieuw deurtje te openen naar een aangrenzend onderwerp. Zo verbreed je de nieuwsgierigheid van je kind zonder de interesse af te kappen. Jij bepaalt de koers, Kizzo helpt.</p>
+        </div>
+      </details>
+      <details class="faq-item reveal">
+        <summary>Voor welke leeftijd is Kizzo geschikt?<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <div class="answer">
+          <p>Van 4 tot 12 jaar, in vier niveaus die je per kind instelt. Een kleuter krijgt korte, concrete zinnetjes en praat gewoon via de microfoon (lezen is nergens voor nodig). Een kind in groep 8 krijgt echte denkvragen, tegenwerpingen en "wat als"-gesprekken. Voor de jongste groep raden we aan om er af en toe samen bij te zitten. Dat is ook gewoon het leukst.</p>
+        </div>
+      </details>
+      <details class="faq-item reveal">
+        <summary>Geeft Kizzo altijd het goede antwoord?<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <div class="answer">
+          <p>Meestal wel, maar we beloven geen perfectie, want die bestaat bij geen enkele AI. Wat we wél doen: Kizzo zegt het eerlijk als het iets niet zeker weet ("dat weet ik niet zeker, zullen we het samen opzoeken?"), en jij kunt elk gesprek teruglezen en fouten melden. Een AI die af en toe hardop twijfelt leert je kind bovendien iets waardevols: dat je niet alles wat een computer zegt blind moet geloven.</p>
+        </div>
+      </details>
+      <details class="faq-item reveal">
+        <summary>Kan ik makkelijk opzeggen?<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <div class="answer">
+          <p>Ja, maandelijks en met twee tikken via de App Store of Google Play, dus zonder dat wij ertussen zitten. Geen opzegtermijn, geen "weet je het zeker"-doolhof. Een jaarabonnement loopt tot het einde van het betaalde jaar en stopt daarna als je hebt opgezegd. En je gratis account met alle veiligheid en transcripten blijft altijd bestaan.</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FINAL CTA / WACHTLIJST ══ -->
+<section id="wachtlijst" aria-labelledby="download-title" style="padding-top: 0;">
+  <div class="final reveal">
+    <h2 id="download-title">Het volgende "waarom?" komt eraan.</h2>
+    <p>Geef het straks een beter antwoord dan "daarom". We openen Kizzo eerst voor een kleine groep gezinnen, zodat we hem samen veilig en goed maken voordat we breed gaan. Doe mee als een van de eerste gezinnen: jij krijgt vroege toegang en jouw kind helpt Kizzo vormgeven.</p>
+
+    <ul class="founders-perks">
+      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Als een van de eerste gezinnen erbij</li>
+      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Jouw feedback maakt Kizzo veiliger en beter</li>
+      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Foundersprijs als dank, zolang je blijft</li>
+    </ul>
+
+    <!-- Koppel dit formulier aan je e-maildienst (Mailchimp, ConvertKit, Brevo). Nu: client-side bevestiging. -->
+    <form class="waitlist-form" id="waitlist-form" novalidate>
+      <label for="waitlist-email" class="sr-only">Je e-mailadres</label>
+      <input type="email" id="waitlist-email" name="email" placeholder="jij@voorbeeld.nl" autocomplete="email" required>
+      <button type="submit" class="btn btn-light">Doe mee als eerste gezin</button>
+    </form>
+    <p class="waitlist-success" id="waitlist-success" role="status">Welkom bij de eerste gezinnen! We laten van ons horen zodra je erbij kunt. 🦉<span class="waitlist-share">Ken je andere ouders met nieuwsgierige kinderen? Stuur ze door, dan ontdekken jullie het samen.</span></p>
+
+    <div class="hero-note">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+      Geen spam, geen creditcard. Alleen een seintje als Kizzo live is.
+    </div>
+
+    <div class="soft-badges" aria-hidden="true">
+      <span class="soft-badge">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8.79-.16 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.53 4.08ZM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25Z"/></svg>
+        Binnenkort in de App Store
+      </span>
+      <span class="soft-badge">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M3.6 1.8c-.4.2-.6.6-.6 1.1v18.2c0 .5.2.9.6 1.1l10.1-10.2L3.6 1.8Zm12.1 8.2L6.1 1.1l11.8 6.8-2.2 2.1ZM6.1 22.9l9.6-8.9 2.2 2.1L6.1 22.9Zm12.9-9.5 2.5-1.4c.8-.5.8-1.5 0-2l-2.5-1.4-2.5 2.4 2.5 2.4Z"/></svg>
+        Binnenkort op Google Play
+      </span>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="nav-logo" aria-label="Kizzo Learn">
+          <svg width="34" height="34" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <circle cx="32" cy="34" r="26" fill="#6C4FE0"/>
+            <ellipse cx="32" cy="42" rx="14" ry="12" fill="#EFEAFE"/>
+            <circle cx="24" cy="28" r="8" fill="#fff"/><circle cx="40" cy="28" r="8" fill="#fff"/>
+            <circle cx="25.5" cy="29" r="3.5" fill="#2B2440"/><circle cx="38.5" cy="29" r="3.5" fill="#2B2440"/>
+            <path d="M32 33 L29 38 H35 Z" fill="#F59B38"/>
+            <path d="M14 18 L22 12 L24 20" fill="#6C4FE0"/><path d="M50 18 L42 12 L40 20" fill="#6C4FE0"/>
+          </svg>
+          Kizzo
+        </a>
+        <p>De veilige plek waar nieuwsgierige kinderen van 4 tot 12 alles ontdekken. Gemaakt in Nederland.</p>
+      </div>
+      <div class="footer-links">
+        <div>
+          <h3>Product</h3>
+          <ul>
+            <li><a href="#hoe">Hoe het werkt</a></li>
+            <li><a href="#prijzen">Prijzen</a></li>
+            <li><a href="#faq">Veelgestelde vragen</a></li>
+            <li><a href="#wachtlijst">Wachtlijst</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Vertrouwen</h3>
+          <ul>
+            <li><a href="#veiligheid">Veiligheid</a></li>
+            <li><span class="soon">Privacybeleid (bij lancering)</span></li>
+            <li><span class="soon">Crisisprotocol (bij lancering)</span></li>
+            <li><span class="soon">Voorwaarden (bij lancering)</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Contact</h3>
+          <ul>
+            <li><a href="mailto:hallo@kizzolearn.nl">hallo@kizzolearn.nl</a></li>
+            <li><span class="soon">Voor scholen (binnenkort)</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Kizzo Learn · gevestigd in Nederland · bedrijfsgegevens volgen bij lancering</span>
+      <span>Praat je kind met Kizzo over iets zwaars? De Kindertelefoon luistert elke dag van 11.00 tot 21.00 uur, gratis: 0800-0432</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Sticky nav shadow
+  const nav = document.getElementById('nav');
+  addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 8), { passive: true });
+
+  // Billing toggle
+  const toggle = document.getElementById('billing-toggle');
+  const lblMonth = document.getElementById('lbl-month');
+  const lblYear = document.getElementById('lbl-year');
+  function setBilling(yearly) {
+    toggle.setAttribute('aria-checked', String(yearly));
+    lblMonth.classList.toggle('active', !yearly);
+    lblYear.classList.toggle('active', yearly);
+    document.querySelectorAll('[data-month]').forEach(el => {
+      el.textContent = yearly ? el.dataset.year : el.dataset.month;
+    });
+  }
+  toggle.addEventListener('click', () => setBilling(toggle.getAttribute('aria-checked') !== 'true'));
+  lblMonth.addEventListener('click', () => setBilling(false));
+  lblYear.addEventListener('click', () => setBilling(true));
+  // Default to annual (evidence: default-effect nudges annual; monthly-equivalent shown as hero price)
+  setBilling(true);
+
+  // Waitlist form — swap in your e-mail provider's endpoint here
+  const wlForm = document.getElementById('waitlist-form');
+  const wlSuccess = document.getElementById('waitlist-success');
+  wlForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const email = document.getElementById('waitlist-email');
+    if (!email.value || !email.checkValidity()) { email.focus(); return; }
+    // TODO: POST email.value to your list provider
+    wlForm.style.display = 'none';
+    wlSuccess.style.display = 'block';
+  });
+
+  // Scroll reveal
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  } else {
+    document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
+  }
+
+  // FAQ: close others when opening one
+  document.querySelectorAll('.faq-item').forEach(d => {
+    d.addEventListener('toggle', () => {
+      if (d.open) document.querySelectorAll('.faq-item[open]').forEach(o => { if (o !== d) o.open = false; });
+    });
+  });
+</script>
+</body>
+</html>
